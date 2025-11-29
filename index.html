@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Feed ou Story com Logo</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="app">
+
+    <section class="panel intro-panel">
+      <div class="panel-heading">
+        <div class="panel-title">
+          <p class="eyebrow">Fluxo guiado</p>
+          <h2>Prepare o post em 3 passos</h2>
+          <p class="subtext">Envie a imagem, confirme o formato e ajuste antes do download.</p>
+        </div>
+        <ul class="flow-steps" aria-label="Passos do processo">
+          <li class="flow-step is-active" data-flow-step="upload">
+            <span class="step-index">1</span>
+            Upload
+          </li>
+          <li class="flow-step" data-flow-step="preview">
+            <span class="step-index">2</span>
+            Preview
+          </li>
+          <li class="flow-step" data-flow-step="download">
+            <span class="step-index">3</span>
+            Download
+          </li>
+        </ul>
+      </div>
+      <label class="upload-field">
+        <input id="imageInput" type="file" accept="image/*">
+        <span>Selecione uma foto (JPG, PNG, HEIC...)</span>
+      </label>
+      <div class="info-grid">
+        <div>
+          <h2>Dimensões</h2>
+          <p id="dimensionInfo" aria-live="polite">—</p>
+        </div>
+        <div>
+          <h2>Formato detectado</h2>
+          <p id="formatInfo" aria-live="polite">—</p>
+        </div>
+      </div>
+      <div class="format-switch">
+        <div class="format-label">
+          <strong>Formato de saída</strong>
+          <span>Detectamos automaticamente, mas você pode trocar.</span>
+        </div>
+        <div class="format-options">
+          <button type="button" class="preset-btn" data-preset="feed" disabled>
+            <span>Feed</span>
+            <small>1080 × 1350</small>
+          </button>
+          <button type="button" class="preset-btn" data-preset="story" disabled>
+            <span>Story</span>
+            <small>1080 × 1920</small>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel preview-panel">
+      <div class="panel-heading compact">
+        <div class="panel-title">
+          <p class="eyebrow">Ajuste fino</p>
+          <h2>Pré-visualização</h2>
+          <p class="subtext">Arraste a foto para definir o enquadramento ideal.</p>
+        </div>
+        <span id="presetBadge" class="status-pill" aria-live="polite">Formato pendente</span>
+      </div>
+      <div class="preview-layout">
+        <div class="preview-stage">
+          <div class="preview-wrapper">
+            <canvas id="previewCanvas" width="10" height="10"></canvas>
+            <button id="logoHandle" type="button" aria-label="Arraste a logo" disabled>
+              <img src="logo.png" alt="Logo">
+            </button>
+          </div>
+        </div>
+        <div class="preview-controls">
+          <div class="control-card">
+            <header>
+              <h3>Enquadramento da foto</h3>
+              <button id="resetFrameBtn" type="button">Centralizar</button>
+            </header>
+            <label class="slider-field">
+              <span>Horizontal</span>
+              <input id="photoOffsetX" type="range" min="0" max="100" value="50">
+            </label>
+            <label class="slider-field">
+              <span>Vertical</span>
+              <input id="photoOffsetY" type="range" min="0" max="100" value="50">
+            </label>
+            <label class="slider-field">
+              <span>Zoom</span>
+              <input id="photoZoom" type="range" min="100" max="160" step="1" value="100">
+            </label>
+          </div>
+          <div class="control-card">
+            <header>
+              <h3>Logo</h3>
+            </header>
+            <label class="slider-field">
+              <span>Tamanho</span>
+              <input id="logoSizeSlider" type="range" min="6" max="35" value="18">
+            </label>
+            <p class="helper-text">Arraste a logo diretamente sobre a foto para posicionar a marca.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel actions-panel">
+      <div class="panel-heading compact">
+        <div class="panel-title">
+          <p class="eyebrow">Passo 3</p>
+          <h2>Exportar resultado</h2>
+          <p class="subtext">Quando estiver pronto, exporte a versão final em alta resolução.</p>
+        </div>
+      </div>
+      <div class="actions">
+        <button id="downloadBtn" disabled>Baixar imagem com logo</button>
+        <button id="resetBtn" disabled>Limpar</button>
+      </div>
+    </section>
+  </main>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>
+
